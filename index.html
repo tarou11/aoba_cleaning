@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>コインランドリー洗濯あおば館｜北見市青葉町のコインランドリー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1f2430;
+    --sub: #6b6f78;
+    --line: #d9d6cf;
+    --paper: #f7f6f3;
+    --navy: #14213d;
+    --gold: #a58b5c;
+    --serif: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+    --sans: "Hiragino Sans", "Noto Sans JP", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--sans);
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 2;
+    letter-spacing: 0.06em;
+    word-break: keep-all;
+    word-break: auto-phrase;
+    line-break: strict;
+    overflow-wrap: anywhere;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; text-decoration: none; }
+
+  /* ===== FV ===== */
+  .fv {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    background: url('images/fv-bg.jpg') center / cover no-repeat;
+    overflow: hidden;
+  }
+  .fv::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(247,246,243,0.25) 0%, rgba(247,246,243,0) 60%);
+  }
+  .brand-vertical {
+    position: absolute;
+    left: 44px;
+    top: 48px;
+    writing-mode: vertical-rl;
+    font-family: var(--serif);
+    font-size: 12px;
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    color: var(--ink);
+    z-index: 2;
+  }
+  .brand-vertical span + span { margin-right: 0.8em; }
+  .fv-copy {
+    position: absolute;
+    left: 9.5%;
+    top: 50%;
+    transform: translateY(-50%);
+    writing-mode: vertical-rl;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(22px, 2.6vw, 34px);
+    line-height: 2.1;
+    letter-spacing: 0.22em;
+    color: var(--ink);
+    z-index: 2;
+    white-space: nowrap;
+  }
+  .fv-side {
+    position: absolute;
+    right: 0.5%;
+    bottom: 5vh;
+    width: 320px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 22px;
+  }
+  .fv-intro {
+    font-size: 15px;
+    line-height: 2.1;
+    color: var(--ink);
+  }
+  .fv-cta {
+    display: block;
+    align-self: flex-start;
+    padding: 20px 44px;
+    background: var(--navy);
+    color: #fff;
+    font-family: var(--serif);
+    font-size: 15px;
+    letter-spacing: 0.18em;
+    border-radius: 0;
+    transition: background-color 0.4s ease, transform 0.4s ease, box-shadow 0.4s ease;
+  }
+  .fv-cta:hover {
+    background: #1d2f55;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(20,33,61,0.18);
+  }
+
+  /* ===== Common ===== */
+  section { position: relative; }
+  .container { max-width: 1080px; margin: 0 auto; padding: 0 32px; }
+  .section { padding: 160px 0; }
+  .label {
+    font-family: var(--serif);
+    font-size: 12px;
+    letter-spacing: 0.4em;
+    color: var(--sub);
+    margin-bottom: 18px;
+  }
+  .heading {
+    text-wrap: balance;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(22px, 2.6vw, 30px);
+    letter-spacing: 0.18em;
+    line-height: 1.8;
+    margin-bottom: 32px;
+  }
+  .text { font-size: 15px; color: #3a3d45; line-height: 2.2; text-wrap: pretty; text-align: left; }
+  .heading-2line { font-size: clamp(20px, 2.2vw, 26px); }
+  .heading-2line .ln { display: block; white-space: nowrap; }
+  .fv-copy .ln { display: block; white-space: nowrap; }
+  .fv-intro, .fv-copy, .heading, .review p, .proposal .text { word-break: auto-phrase; text-wrap: balance; }
+  .text + .text { margin-top: 16px; }
+  .center { text-align: center; }
+
+  /* ===== Split (alternating) ===== */
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 96px;
+    align-items: center;
+  }
+  .split.reverse .split-img { order: 2; }
+  .split.reverse .split-body { order: 1; }
+  .split-img img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+  .split-body { padding: 0 8px; }
+
+  /* ===== Proposal ===== */
+  .proposal {
+    border: 1px solid var(--line);
+    padding: 72px 64px;
+    background: #fff;
+    text-align: center;
+  }
+  .proposal .heading { margin-bottom: 24px; }
+  .proposal .text { text-align: center; text-wrap: balance; }
+  .badge {
+    display: inline-block;
+    border: 1px solid var(--navy);
+    color: var(--navy);
+    padding: 6px 18px;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    margin-bottom: 24px;
+  }
+
+  /* ===== Reviews ===== */
+  .reviews { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .review {
+    border-top: 1px solid var(--ink);
+    padding: 36px 4px 8px;
+  }
+  .stars { font-size: 14px; letter-spacing: 0.2em; color: var(--gold); margin-bottom: 14px; }
+  .review p { font-size: 15px; line-height: 2.1; color: #3a3d45; }
+
+  /* ===== Store info ===== */
+  .info-table { width: 100%; border-collapse: collapse; margin-bottom: 64px; }
+  .info-table th, .info-table td {
+    text-align: left;
+    vertical-align: top;
+    padding: 22px 8px;
+    border-bottom: 1px solid var(--line);
+    font-size: 15px;
+    line-height: 1.9;
+  }
+  .info-table th { width: 28%; font-weight: 400; color: var(--sub); font-family: var(--serif); }
+  .info-table a { border-bottom: 1px solid var(--ink); overflow-wrap: anywhere; }
+  .map-wrap { width: 100%; }
+  .map-wrap iframe { width: 100%; height: 440px; display: block; }
+  .map-btn-wrap { text-align: center; margin-top: 28px; }
+  .map-btn {
+    display: inline-block;
+    padding: 18px 52px;
+    border: 1px solid var(--navy);
+    color: var(--navy);
+    font-family: var(--serif);
+    letter-spacing: 0.2em;
+    font-size: 15px;
+    border-radius: 0;
+    transition: background-color 0.4s ease, color 0.4s ease, transform 0.4s ease;
+  }
+  .map-btn:hover {
+    background: var(--navy);
+    color: #fff;
+    transform: translateY(-2px);
+  }
+
+  footer {
+    padding: 56px 0;
+    text-align: center;
+    font-family: var(--serif);
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    color: var(--sub);
+    border-top: 1px solid var(--line);
+  }
+
+  /* Fade-in on scroll */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 1s ease, transform 1s ease; }
+  .reveal.is-visible { opacity: 1; transform: none; }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 900px) {
+    .split { grid-template-columns: 1fr; gap: 48px; }
+    .split.reverse .split-img, .split.reverse .split-body { order: initial; }
+    .reviews { grid-template-columns: 1fr; }
+    .proposal { padding: 48px 28px; }
+    .section { padding: 110px 0; }
+  }
+  @media (max-width: 720px) {
+    .fv { min-height: 100svh; }
+    .fv::before {
+      background: linear-gradient(180deg, rgba(247,246,243,0.15) 0%, rgba(247,246,243,0.35) 100%);
+    }
+    .brand-vertical { left: 14px; top: 28px; font-size: 11px; }
+    .fv-copy {
+      left: auto;
+      right: 18px;
+      top: 96px;
+      transform: none;
+      font-size: 22px;
+      line-height: 2;
+      letter-spacing: 0.14em;
+    }
+    .fv-side {
+      left: 22px;
+      right: 22px;
+      width: auto;
+      top: auto;
+      bottom: 48px;
+      gap: 28px;
+    }
+    .fv-intro { font-size: 14px; line-height: 2; }
+    .fv-cta { align-self: stretch; text-align: center; padding: 18px 20px; }
+    .container { padding: 0 24px; }
+    .info-table th, .info-table td { display: block; width: 100%; }
+    .info-table th { padding-bottom: 4px; border-bottom: none; }
+    .info-table td { padding-top: 0; }
+    .map-wrap iframe { height: 320px; }
+    .map-btn { width: 100%; padding: 18px 20px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { transition: none; opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== FV ===== -->
+<section class="fv">
+  <p class="brand-vertical">
+    <span>コインランドリー 洗濯あおば館</span>
+    <span>北海道北見市青葉町</span>
+  </p>
+
+  <h1 class="fv-copy"><span class="ln">清潔な洗濯を、</span><span class="ln">もっとスピーディーに。</span></h1>
+
+  <div class="fv-side">
+    <p class="fv-intro">
+      抗菌効果の高い洗剤を使い、洗濯乾燥をノンストップで。<br>
+      大物や大量の洗濯物も、ひとまとめに。
+    </p>
+    <a class="fv-cta" href="#info">店舗情報を見る</a>
+  </div>
+</section>
+
+<!-- ===== 強み ===== -->
+<section class="section">
+  <div class="container">
+    <div class="split reveal">
+      <div class="split-img">
+        <img src="images/strength.jpg" alt="洗濯機が並ぶ店内の様子">
+      </div>
+      <div class="split-body">
+        <p class="label">STRENGTH</p>
+        <h2 class="heading heading-2line"><span class="ln">クリーニング専業が運営する、</span><span class="ln">安心の洗濯。</span></h2>
+        <p class="text">クリーニング専業の事業者が運営しています。抗菌効果の高い洗剤を使った洗濯乾燥ノンストップサービスで、清潔かつスピーディーに大量の洗濯物も処理できます。</p>
+        <p class="text">毎日専任スタッフが清掃を行い、安心して利用できる環境を保っています。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 創業者ストーリー ===== -->
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="split reverse reveal">
+      <div class="split-img">
+        <img src="images/founder.jpg" alt="店舗外観のイメージ">
+      </div>
+      <div class="split-body">
+        <p class="label">STORY</p>
+        <h2 class="heading">地域に根差して、<br>60年を超えて。</h2>
+        <p class="text">1964年にクリーニング店として創業し、1970年に法人化して経営を多角化しました。</p>
+        <p class="text">創業者である現会長の情熱と努力により、地域に根差したクリーニングとコインランドリー事業を発展させてきました。</p>
+        <p class="text">2017年には中栄二氏が代表取締役に就任し、伝統と変革の両立を図っています。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== イチオシ ===== -->
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="split reveal">
+      <div class="split-img">
+        <img src="images/recommend.jpg" alt="大物の洗濯に使う大容量の洗濯機">
+      </div>
+      <div class="split-body">
+        <p class="label">SERVICE</p>
+        <h2 class="heading">洗剤不要で、<br>スピード乾燥。</h2>
+        <p class="text">抗菌効果の高い洗剤を使用し、洗濯乾燥がノンストップで行えます。汚れ落ちにも優れています。</p>
+        <p class="text">洗剤が不要でスピード乾燥ができるため、日々の大量の洗濯にもスピーディーに対応できます。</p>
+        <p class="text">大容量の洗濯機があり、大物の布団やカーテンなども洗濯できます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 有ればいいなと思うサービス ===== -->
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="proposal reveal">
+      <p class="badge">企業様へのご提案サービス</p>
+      <h2 class="heading">「青葉町エリア」近隣店舗との<br>連動ショップクーポン（待ち時間周遊）</h2>
+      <p class="text">近隣店舗と連動し、洗濯の待ち時間を地域で過ごせるような仕組みを提案させていただけましたら幸いです。</p>
+      <p class="text">企業様の店舗との連携や、地域イベントなどにご活用いただける企画として検討させていただきます。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 口コミ ===== -->
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <p class="label reveal center">VOICE</p>
+    <h2 class="heading reveal center">お客様の声</h2>
+    <div class="reviews reveal">
+      <div class="review">
+        <p class="stars">★★★★★</p>
+        <p>コインランドリーです。営業時間も長いため、利用しやすいです。</p>
+      </div>
+      <div class="review">
+        <p class="stars">★★★★★</p>
+        <p>洗濯がとてもスピーディーで、洗剤を使わなくてもきれいに仕上がります。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 店舗情報 ===== -->
+<section class="section" id="info" style="padding-top:0;">
+  <div class="container">
+    <p class="label reveal center">INFORMATION</p>
+    <h2 class="heading reveal center">店舗情報</h2>
+
+    <table class="info-table reveal">
+      <tr><th>店名</th><td>コインランドリー洗濯あおば館</td></tr>
+      <tr><th>住所</th><td>北海道北見市青葉町13-3</td></tr>
+      <tr><th>電話番号</th><td><a href="tel:0157311092">0157-31-1092</a></td></tr>
+      <tr><th>定休日</th><td>年中無休</td></tr>
+      <tr><th>メール</th><td><a href="mailto:narinakaoffice@gmail.com">narinakaoffice@gmail.com</a></td></tr>
+      <tr><th>公式HP</th><td><a href="https://narinaka.com/sentakukan/" target="_blank" rel="noopener">https://narinaka.com/sentakukan/</a></td></tr>
+    </table>
+
+    <div class="map-wrap reveal">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2878.9549164347504!2d143.8929261756983!3d43.81529454193268!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5f6d57097c182d3f%3A0xb22266cd040ef1d9!2z44Kz44Kk44Oz44Op44Oz44OJ44Oq44O85rSX5r-v44GC44GK44Gw6aSo!5e0!3m2!1sja!2sjp!4v1797227488111!5m2!1sja!2sjp" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="コインランドリー洗濯あおば館の地図"></iframe>
+    </div>
+    <div class="map-btn-wrap reveal">
+      <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=コインランドリー洗濯あおば館+北海道北見市青葉町13-3" target="_blank" rel="noopener">地図を開く</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© コインランドリー洗濯あおば館</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const items = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        e.target.classList.add('is-visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  items.forEach((el) => io.observe(el));
+</script>
+</body>
+</html>
